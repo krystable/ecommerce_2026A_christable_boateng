@@ -35,7 +35,7 @@ include __DIR__ . '/layout/header.php';
         <p>You’ll pay securely through Paystack with Mobile Money (MTN, Telecel, AT) or Visa/Mastercard.</p>
         <button class="btn btn--large btn--block" type="button" id="paystack-btn"
                 data-key="<?= e(PAYSTACK_PUBLIC_KEY) ?>"
-                data-email="<?= e($_SESSION['customer_email']) ?>"
+                data-email="<?= e(paystack_email($_SESSION['customer_email'])) ?>"
                 data-amount="<?= (int) round($totals['total'] * 100) ?>"
                 data-ref="<?= e($_SESSION['pay_ref']) ?>"
                 data-callback="<?= e(url('actions/process_payment_action.php')) ?>">

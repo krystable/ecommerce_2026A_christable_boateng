@@ -174,6 +174,19 @@ function paystack_enabled(): bool
 }
 
 /**
+ * Email sent to Paystack with the payment. Paystack refuses reserved
+ * test domains (.test, .local, ...), which the seeded demo accounts use,
+ * so those get a placeholder on example.com (also reserved, never delivered).
+ */
+function paystack_email(string $email): string
+{
+    if (preg_match('/\.(test|local|localhost|invalid|example)$/i', $email)) {
+        return 'demo+' . substr(hash('sha256', strtolower($email)), 0, 10) . '@example.com';
+    }
+    return $email;
+}
+
+/**
  * Verify a Paystack transaction server-side.
  * Returns ['ok'=>bool, 'amount'=>float(GHS), 'channel'=>string, 'message'=>string].
  */
