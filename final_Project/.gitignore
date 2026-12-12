@@ -1,9 +1,0 @@
-# Secrets and machine-specific settings
-core/config.local.php
-.env
-# Runtime files
-error/*.log
-.DS_Store
-.claude/settings.local.json
-# Uploaded PDFs (admin uploads)
-downloads/*.pdf
