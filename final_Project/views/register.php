@@ -1,5 +1,5 @@
 <?php
-// AI use: none. Written by me.
+// AI declaration: see controllers/CustomerController.php (accounts).
 require_once __DIR__ . '/../core/core.php';
 
 if (is_logged_in()) redirect('views/account/my_account.php');

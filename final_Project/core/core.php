@@ -1,21 +1,42 @@
 <?php
-// AI use: written by me; Claude helped with the security hardening.
+/*
+ * AI declaration: Core setup, database connection and security helpers
+ *
+ * AI Contribution: 30%
+ * Independent Contribution: 70%
+ *
+ * AI-assisted sections:
+ * - Security hardening: server-side clean-up of all submitted text, a safe
+ *   redirect after login and extra security headers.
+ * - Working out the site address on any server (base_url), including
+ *   user folders such as /~name/.
+ * - Shared pricing and rating queries in db_class.php, used because the
+ *   live server does not allow database views.
+ * - Error page and error logging.
+ *
+ * Independently developed:
+ * - Sessions, CSRF tokens, flash messages and the helper functions.
+ * - Database connection class with PDO and prepared statements.
+ * - Settings and private config loading (db_cred.php).
+ * - Role checks (require_login, require_admin).
+ *
+ * This declaration also covers:
+ *   core/db_class.php, core/db_cred.php
+ */
 declare(strict_types=1);
 
 date_default_timezone_set('Africa/Accra');
 
 define('APP_ROOT', dirname(__DIR__));
 define('APP_NAME', 'Hisense Ghana Store');
-define('CURRENCY', 'GHS');
-define('CURRENCY_SYMBOL', 'GH₵');
+define('APP_CURRENCY', 'GHS');
+define('APP_CURRENCY_SYMBOL', 'GH₵');
 define('FREE_DELIVERY_THRESHOLD', 3000.00);
 define('DELIVERY_FEE', 80.00);
 define('PRODUCTS_PER_PAGE', 12);
 define('ROLE_ADMIN', 1);
 define('LOW_STOCK_LEVEL', 5);
 define('ROLE_CUSTOMER', 2);
-
-require_once __DIR__ . '/ai_declaration.php';
 
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
@@ -45,8 +66,6 @@ set_exception_handler(function (Throwable $e): void {
         http_response_code(500);
     }
     echo '<!doctype html><meta charset="utf-8"><title>Something went wrong</title>'
-       . '<div style="font-family:system-ui;background:#eef7f7;border-bottom:1px solid #c9e3e2;padding:6px 12px;font-size:13px;text-align:center">'
-       . '<strong>AI declaration:</strong> ' . AI_OVERALL_ME . '% by me (Christable Boateng Abena) &middot; ' . AI_OVERALL_AI . '% AI-assisted (Claude) for the project overall</div>'
        . '<div style="font-family:system-ui;max-width:520px;margin:15vh auto;text-align:center">'
        . '<h1 style="color:#00a3a1">Something went wrong</h1>'
        . '<p>We could not complete your request. Please try again in a moment.</p>'
@@ -96,9 +115,24 @@ function base_url(): string
     static $base = null;
     if ($base !== null) return $base;
 
-    $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT']) : false;
     $appRoot = realpath(APP_ROOT);
     $base = '';
+
+    // 1. From the running script: strip its path inside the app from its URL path.
+    //    Works for sub-folders and for user folders such as /~name/FinalP_Hisense/.
+    $script = isset($_SERVER['SCRIPT_FILENAME']) ? realpath($_SERVER['SCRIPT_FILENAME']) : false;
+    $url    = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+    if ($appRoot && $script && str_starts_with($script, $appRoot . DIRECTORY_SEPARATOR) && $url !== '') {
+        $inApp = str_replace('\\', '/', substr($script, strlen($appRoot)));   // e.g. /views/login.php
+        if (str_ends_with($url, $inApp)) {
+            $rel = trim(substr($url, 0, -strlen($inApp)), '/');
+            $base = $rel === '' ? '' : '/' . implode('/', array_map('rawurlencode', explode('/', $rel)));
+            return $base;
+        }
+    }
+
+    // 2. Fallback: the app's folder relative to the document root.
+    $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT']) : false;
     if ($docRoot && $appRoot && str_starts_with($appRoot, $docRoot)) {
         $rel = trim(str_replace('\\', '/', substr($appRoot, strlen($docRoot))), '/');
         if ($rel !== '') {
@@ -168,7 +202,7 @@ function e(mixed $value): string
 
 function money(float|int|string $amount): string
 {
-    return CURRENCY_SYMBOL . ' ' . number_format((float) $amount, 2);
+    return APP_CURRENCY_SYMBOL . ' ' . number_format((float) $amount, 2);
 }
 
 function delivery_fee(float $subtotal): float

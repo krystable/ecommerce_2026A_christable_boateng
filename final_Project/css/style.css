@@ -1,4 +1,22 @@
-/* AI use: styling done with Claude's help. */
+/*
+ * AI declaration: Styling
+ *
+ * AI Contribution: 50%
+ * Independent Contribution: 50%
+ *
+ * AI-assisted sections:
+ * - Overall visual design: colours, typography, product cards, mega-menu
+ *   and the responsive layouts for phones and tablets.
+ * - Print styles for invoices and spec sheets.
+ *
+ * Independently developed:
+ * - Choosing the Hisense look the store follows.
+ * - The page structure these styles apply to.
+ * - Adjusting and testing the layouts on desktop and phone.
+ *
+ * This declaration also covers:
+ *   css/print-doc.css
+ */
 :root {
   --brand: #00a3a1;
   --brand-600: #008c8a;

@@ -1,5 +1,5 @@
 <?php
-// AI use: about 70% me, 30% Claude (styling and newer extras).
+// AI declaration: see views/layout/header.php (storefront pages and shared layout).
 /** Product card partial. Expects $p (product row with brand_name, cat_name). */
 require_once __DIR__ . '/../../controllers/WishlistController.php';
 require_once __DIR__ . '/ui.php';

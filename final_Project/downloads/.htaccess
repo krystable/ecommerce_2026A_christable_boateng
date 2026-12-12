@@ -1,4 +1,4 @@
-# AI use: written with Claude's help (security settings).
+# AI declaration: see .htaccess (apache security settings).
 # Uploaded PDFs only: never run scripts from here.
 <FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
   <IfModule mod_authz_core.c>

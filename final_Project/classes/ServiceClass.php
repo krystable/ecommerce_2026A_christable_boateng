@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/ServiceController.php (after-sales).
 require_once __DIR__ . '/../core/db_class.php';
 
 class ServiceClass extends db_class

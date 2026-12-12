@@ -1,5 +1,5 @@
 <?php
-// AI use: written by me; Claude helped add cash on delivery and order tracking.
+// AI declaration: see controllers/OrderController.php (cart, checkout and payment).
 require_once __DIR__ . '/../core/db_class.php';
 
 class OrderClass extends db_class

@@ -1,5 +1,5 @@
 <?php
-// AI use: written by me; Claude helped with the styling.
+// AI declaration: see controllers/ProductController.php (catalogue).
 require_once __DIR__ . '/../../core/core.php';
 require_once __DIR__ . '/../../controllers/ProductController.php';
 

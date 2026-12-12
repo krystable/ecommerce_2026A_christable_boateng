@@ -1,5 +1,5 @@
 <?php
-// AI use: none. Written by me.
+// AI declaration: see core/core.php (core setup, database connection and security helpers).
 require_once __DIR__ . '/db_cred.php';
 
 // Pricing and rating queries used as subqueries (written in the code instead of database views,

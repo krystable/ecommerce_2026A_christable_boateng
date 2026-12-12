@@ -1,5 +1,29 @@
 <?php
-// AI use: none. Written by me.
+/*
+ * AI declaration: Accounts: login, registration and profile
+ *
+ * AI Contribution: 5%
+ * Independent Contribution: 95%
+ *
+ * AI-assisted sections:
+ * - Tightened the name and city rules during the final security review, so
+ *   names made only of spaces, dots or dashes are rejected.
+ *
+ * Independently developed:
+ * - Registration and login, including password hashing and the lockout
+ *   after 5 failed attempts.
+ * - Edit profile, change password and delete account.
+ * - Form validation in PHP and in the browser (validate.js).
+ * - The login and registration pages.
+ *
+ * This declaration also covers:
+ *   classes/CustomerClass.php, actions/login_action.php,
+ *   actions/register_action.php, actions/change_pass_action.php,
+ *   actions/edit_account_action.php, actions/delete_account_action.php,
+ *   logout.php, views/login.php, views/register.php,
+ *   views/account/change_pass.php, views/account/edit_account.php,
+ *   views/account/delete_account.php, js/validate.js
+ */
 require_once __DIR__ . '/../classes/CustomerClass.php';
 
 const RX_NAME     = '/^(?=(?:[^\p{L}]*\p{L}){2})\p{L}[\p{L}\' .-]{1,99}$/u';

@@ -1,5 +1,5 @@
 <?php
-// AI use: about 70% me, 30% Claude (styling and newer extras).
+// AI declaration: see views/layout/header.php (storefront pages and shared layout).
 /** Pagination partial. Expects $result (page, pages) and $pageLink(callable int => url). */
 if ($result['pages'] <= 1) return;
 $cur = $result['page'];

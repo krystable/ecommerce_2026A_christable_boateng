@@ -1,5 +1,36 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+/*
+ * AI declaration: Trade portal for dealers and corporate buyers
+ *
+ * AI Contribution: 40%
+ * Independent Contribution: 60%
+ *
+ * AI-assisted sections:
+ * - Suggested the trade account, quote, quote item and resource tables.
+ * - Bulk order form with running totals.
+ * - Quote pricing screen with the % quick fill.
+ * - PDF upload checks.
+ * - Styling of the trade pages.
+ *
+ * Independently developed:
+ * - Trade portal requirements, taken from the project brief.
+ * - Approval flow (Pending, Approved, Rejected) and the TIN and
+ *   registration number rules.
+ * - Quote lifecycle: requested, priced, accepted into checkout or
+ *   withdrawn, valid for up to 90 days.
+ * - Business invoices with the customer's TIN.
+ * - Testing every flow.
+ *
+ * This declaration also covers:
+ *   classes/TradeClass.php, actions/apply_trade_action.php,
+ *   actions/review_trade_action.php, actions/bulk_order_action.php,
+ *   actions/price_quote_action.php, actions/quote_response_action.php,
+ *   actions/add_resource_action.php, actions/delete_resource_action.php,
+ *   views/trade/index.php, views/trade/nav.php, views/trade/order.php,
+ *   views/trade/quote.php, views/trade/quotes.php,
+ *   views/trade/resources.php, views/admin/trade.php,
+ *   views/admin/quotes.php, views/admin/resources.php
+ */
 require_once __DIR__ . '/../classes/TradeClass.php';
 require_once __DIR__ . '/CartController.php';
 require_once __DIR__ . '/OrderController.php';

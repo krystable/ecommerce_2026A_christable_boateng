@@ -1,5 +1,32 @@
 <?php
-// AI use: written by me; Claude helped add ratings, specs and compare.
+/*
+ * AI declaration: Catalogue: brands, categories and products
+ *
+ * AI Contribution: 20%
+ * Independent Contribution: 80%
+ *
+ * AI-assisted sections:
+ * - Product specifications field and how the specs are read for comparing.
+ * - Star ratings and season prices added to the product queries.
+ * - Stricter name and title checks (letters required) in the security review.
+ * - Styling of the admin brand, category and product pages.
+ *
+ * Independently developed:
+ * - Adding, editing and deleting brands, categories and products,
+ *   including delete protection when items are still in use.
+ * - Product image upload and validation of prices and stock.
+ * - Listing, search, filter, sort and pagination queries.
+ * - Structure of the admin pages.
+ *
+ * This declaration also covers:
+ *   classes/ProductClass.php, actions/add_brand_action.php,
+ *   actions/update_brand_action.php, actions/delete_brand_action.php,
+ *   actions/add_category_action.php, actions/update_category_action.php,
+ *   actions/delete_category_action.php, actions/add_product_action.php,
+ *   actions/update_product_action.php, actions/delete_product_action.php,
+ *   views/admin/brand.php, views/admin/category.php,
+ *   views/admin/product.php
+ */
 require_once __DIR__ . '/../classes/ProductClass.php';
 
 function product_model(): ProductClass

@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/TradeController.php (trade portal for dealers and corporate buyers).
 /** Trade portal tabs. Expects $tradeTab. */
 $ttabs = ['index' => ['Overview', 'views/trade/index.php'], 'order' => ['Bulk order', 'views/trade/order.php'],
           'quotes' => ['Quotes', 'views/trade/quotes.php'], 'resources' => ['Product resources', 'views/trade/resources.php']];

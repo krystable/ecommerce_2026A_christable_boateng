@@ -1,5 +1,32 @@
 <?php
-// AI use: written by me; Claude helped add cash on delivery and order tracking.
+/*
+ * AI declaration: Cart, checkout and payment
+ *
+ * AI Contribution: 20%
+ * Independent Contribution: 80%
+ *
+ * AI-assisted sections:
+ * - Cash on delivery rules (Greater Accra and Ashanti, up to GH₵ 10,000).
+ * - Order status history used for the tracking timeline.
+ * - Checking out from an accepted trade quote.
+ * - Styling of the cart, checkout and payment pages.
+ *
+ * Independently developed:
+ * - Cart for guests and members, merging the guest cart at login,
+ *   stock checks and the AJAX updates in cart.js.
+ * - Checkout form and delivery validation.
+ * - Paystack integration with server-side verification
+ *   (status, currency, amount and reused references).
+ * - Creating the order, payment and stock update in one transaction.
+ *
+ * This declaration also covers:
+ *   classes/CartClass.php, controllers/CartController.php,
+ *   classes/OrderClass.php, actions/add_to_cart_action.php,
+ *   actions/update_qty_action.php, actions/remove_from_cart_action.php,
+ *   actions/checkout_action.php, actions/process_payment_action.php,
+ *   js/cart.js, views/cart.php, views/checkout.php, views/payment.php,
+ *   views/payment_failed.php, views/payment_success.php
+ */
 require_once __DIR__ . '/../classes/OrderClass.php';
 require_once __DIR__ . '/CartController.php';
 require_once __DIR__ . '/TradeController.php';
@@ -105,7 +132,7 @@ function create_order_ctr(int $customerId, array $shipping, string $method, stri
             }
             $om->add_order_detail($orderId, (int) $item['product_id'], (int) $item['qty'], (float) $item['product_price']);
         }
-        if (!$cod) $om->record_payment($customerId, $orderId, $paidAmount, $method, $reference, CURRENCY);
+        if (!$cod) $om->record_payment($customerId, $orderId, $paidAmount, $method, $reference, APP_CURRENCY);
         if ($quote) {
             mark_quote_ordered_ctr((int) $quote['quote_id']);
         } else {
@@ -132,7 +159,7 @@ function update_order_status_ctr(int $id, string $status): bool
     if (!order_model()->update_status($id, $status)) return false;
     $o = order_model()->get_order($id);
     if ($o && $status === 'Delivered' && $o['payment_type'] === 'Cash on delivery' && !order_model()->has_payment($id)) {
-        order_model()->record_payment((int) $o['customer_id'], $id, (float) $o['order_amount'], 'Cash on delivery', 'COD-' . $o['invoice_no'], CURRENCY);
+        order_model()->record_payment((int) $o['customer_id'], $id, (float) $o['order_amount'], 'Cash on delivery', 'COD-' . $o['invoice_no'], APP_CURRENCY);
     }
     return true;
 }
@@ -181,7 +208,7 @@ function paystack_verify(string $reference): array
     }
     $res = json_decode($body, true);
     $data = $res['data'] ?? [];
-    $ok = ($res['status'] ?? false) === true && ($data['status'] ?? '') === 'success' && ($data['currency'] ?? '') === CURRENCY;
+    $ok = ($res['status'] ?? false) === true && ($data['status'] ?? '') === 'success' && ($data['currency'] ?? '') === APP_CURRENCY;
     return [
         'ok'      => $ok,
         'amount'  => isset($data['amount']) ? $data['amount'] / 100 : 0,

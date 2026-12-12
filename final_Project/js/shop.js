@@ -1,4 +1,4 @@
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/ReviewController.php (reviews, wishlist and compare).
 (function () {
   'use strict';
 

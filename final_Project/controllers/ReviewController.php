@@ -1,5 +1,30 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+/*
+ * AI declaration: Reviews, wishlist and compare
+ *
+ * AI Contribution: 40%
+ * Independent Contribution: 60%
+ *
+ * AI-assisted sections:
+ * - Suggested the reviews and wishlist tables and their rules
+ *   (one review per customer per product).
+ * - Compare bar and compare page logic in shop.js.
+ * - Wishlist toggle without reloading the page.
+ * - Styling of these pages.
+ *
+ * Independently developed:
+ * - Planned the features and how they fit into the store.
+ * - Review form, editing and deleting your own review, and the checks
+ *   that only the owner or an admin can delete a review.
+ * - The wishlist page.
+ * - Testing every flow.
+ *
+ * This declaration also covers:
+ *   classes/ReviewClass.php, classes/WishlistClass.php,
+ *   controllers/WishlistController.php, actions/save_review_action.php,
+ *   actions/delete_review_action.php, actions/toggle_wishlist_action.php,
+ *   views/compare.php, views/account/wishlist.php, js/shop.js
+ */
 require_once __DIR__ . '/../classes/ReviewClass.php';
 require_once __DIR__ . '/ProductController.php';
 

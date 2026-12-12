@@ -1,4 +1,4 @@
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see views/layout/header.php (storefront pages and shared layout).
 (function () {
   'use strict';
 

@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/SeasonController.php (admin tools, orders, discounts and sales seasons).
 /** Shared <head> for printable documents (invoice, spec sheet). Expects $docTitle. */ ?>
 <!doctype html>
 <html lang="en">
@@ -10,10 +10,8 @@
   <title><?= e($docTitle) ?></title>
   <link rel="icon" href="<?= e(url('images/favicon.svg')) ?>" type="image/svg+xml">
   <link rel="stylesheet" href="<?= e(url('css/print-doc.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('css/ai-banner.css')) ?>">
 </head>
 <body>
-<?php require __DIR__ . '/ai_banner.php'; ?>
 <div class="doc-bar">
   <a href="javascript:history.back()">← Back</a>
   <button type="button" onclick="window.print()">Download PDF / Print</button>

@@ -1,5 +1,31 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+/*
+ * AI declaration: After-sales: warranty registration and installation
+ *
+ * AI Contribution: 40%
+ * Independent Contribution: 60%
+ *
+ * AI-assisted sections:
+ * - Suggested the warranty and installation tables.
+ * - Code for the date rules (2 to 60 days ahead, no Sundays).
+ * - Automatic verification for products bought in the store.
+ * - Styling of these pages.
+ *
+ * Independently developed:
+ * - The after-sales rules: 2-year warranty, unique serial numbers and
+ *   which products need installation.
+ * - Booking and cancelling an installation.
+ * - Admin verification and scheduling.
+ * - Testing every rule.
+ *
+ * This declaration also covers:
+ *   classes/ServiceClass.php, actions/register_warranty_action.php,
+ *   actions/update_warranty_action.php,
+ *   actions/book_installation_action.php,
+ *   actions/cancel_installation_action.php,
+ *   actions/update_installation_action.php, views/account/service.php,
+ *   views/admin/service.php
+ */
 require_once __DIR__ . '/../classes/ServiceClass.php';
 require_once __DIR__ . '/OrderController.php';
 

@@ -1,5 +1,5 @@
 <?php
-// AI use: about 70% me, 30% Claude (styling and newer extras).
+// AI declaration: see views/layout/header.php (storefront pages and shared layout).
 /** Expects $filters and $sort; $listingPath optional. */
 $sidebarCategories = get_all_categories_ctr();
 $sidebarBrands     = get_all_brands_ctr();

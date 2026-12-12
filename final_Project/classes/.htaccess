@@ -1,4 +1,4 @@
-# AI use: written with Claude's help (security settings).
+# AI declaration: see .htaccess (apache security settings).
 # Not web-accessible: included by PHP only.
 <IfModule mod_authz_core.c>
   Require all denied

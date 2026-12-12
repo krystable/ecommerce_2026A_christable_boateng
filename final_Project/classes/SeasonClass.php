@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/SeasonController.php (admin tools, orders, discounts and sales seasons).
 require_once __DIR__ . '/../core/db_class.php';
 
 class SeasonClass extends db_class

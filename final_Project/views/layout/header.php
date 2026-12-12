@@ -1,5 +1,29 @@
 <?php
-// AI use: about 70% me, 30% Claude (styling and newer extras).
+/*
+ * AI declaration: Storefront pages and shared layout
+ *
+ * AI Contribution: 30%
+ * Independent Contribution: 70%
+ *
+ * AI-assisted sections:
+ * - Visual design of the header, mega-menu, footer and home page.
+ * - Hero carousel, deal rails and countdown timers (site.js).
+ * - Product card extras: Quick Buy, Details, Compare, rating stars and
+ *   the wishlist heart.
+ * - Mobile menu and responsive layout.
+ *
+ * Independently developed:
+ * - Page structure and the shared header and footer layout.
+ * - Category, brand, search, filter, sort and pagination pages.
+ * - The single product page.
+ * - Connecting the views to the controllers.
+ *
+ * This declaration also covers:
+ *   index.php, views/home.php, views/all_products.php,
+ *   views/search_results.php, views/single_product.php,
+ *   views/layout/footer.php, views/layout/pagination.php,
+ *   views/layout/product_card.php, views/layout/sidebar.php, js/site.js
+ */
 /** Optional before include: $pageTitle, $bodyClass. */
 require_once __DIR__ . '/../../controllers/ProductController.php';
 require_once __DIR__ . '/../../controllers/CartController.php';
@@ -46,12 +70,10 @@ $icon = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(url('css/style.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('css/ai-banner.css')) ?>">
   <link rel="icon" href="<?= e(url('images/favicon.svg')) ?>" type="image/svg+xml">
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
 <a class="skip-link" href="#main">Skip to content</a>
-<?php require __DIR__ . '/ai_banner.php'; ?>
 
 <div class="utility">
   <div class="container utility__inner">

@@ -1,5 +1,35 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+/*
+ * AI declaration: Admin tools, orders, discounts and sales seasons
+ *
+ * AI Contribution: 40%
+ * Independent Contribution: 60%
+ *
+ * AI-assisted sections:
+ * - Date logic for season status (Live, Scheduled, Paused, Ended).
+ * - Dashboard figures and the sales-by-category query.
+ * - Printable invoice and spec sheet layout.
+ * - Shared admin page helpers (ui.php, admin_nav.php) and styling.
+ *
+ * Independently developed:
+ * - Discount rules: a percentage off the list price that never stacks.
+ * - Season rules: the biggest live discount wins and the customer pays
+ *   the lower price.
+ * - Order status flow, including cash on delivery marked paid on delivery.
+ * - Season and discount forms with their validation.
+ * - Testing every rule.
+ *
+ * This declaration also covers:
+ *   classes/SeasonClass.php, actions/add_season_action.php,
+ *   actions/update_season_action.php, actions/delete_season_action.php,
+ *   actions/season_state_action.php, actions/discount_products_action.php,
+ *   actions/update_order_status_action.php,
+ *   actions/place_cod_order_action.php, views/admin/dashboard.php,
+ *   views/admin/orders.php, views/admin/seasons.php,
+ *   views/admin/reviews.php, views/layout/admin_nav.php,
+ *   views/layout/ui.php, views/account/my_account.php, views/invoice.php,
+ *   views/spec_sheet.php, views/layout/print_head.php
+ */
 require_once __DIR__ . '/../classes/SeasonClass.php';
 require_once __DIR__ . '/ProductController.php';
 

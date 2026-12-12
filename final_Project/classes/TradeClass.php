@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/TradeController.php (trade portal for dealers and corporate buyers).
 require_once __DIR__ . '/../core/db_class.php';
 
 class TradeClass extends db_class

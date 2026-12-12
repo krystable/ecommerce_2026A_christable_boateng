@@ -1,5 +1,5 @@
 <?php
-// AI use: none. Written by me.
+// AI declaration: see core/core.php (core setup, database connection and security helpers).
 // Optional git-ignored overrides: Paystack keys and server database settings.
 if (is_file(__DIR__ . '/config.local.php')) {
     require_once __DIR__ . '/config.local.php';

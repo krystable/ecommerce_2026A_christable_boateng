@@ -1,4 +1,19 @@
--- AI use: core tables by me; extra tables and sample data added with Claude's help.
+-- AI declaration: Database schema and sample data
+--
+-- AI Contribution: 40%
+-- Independent Contribution: 60%
+--
+-- AI-assisted sections:
+-- - SQL for the extra tables: sale_seasons, reviews, wishlist,
+--   order_status_log, warranty_registrations, installations,
+--   trade_accounts, quotes, quote_items and product_resources.
+-- - Sample data: 61 products with specifications, reviews, a demo trade
+--   account and quote, and sample seasons.
+--
+-- Independently developed:
+-- - The core tables and their keys: customer, brands, categories,
+--   products, cart, orders, orderdetails and payment.
+-- - The overall database design.
 -- =====================================================================
 --  Hisense Ghana Store — database schema + seed data
 --  Create an empty database first (e.g. hisense_shoppn), then import into it:

@@ -1,4 +1,4 @@
-// AI use: none. Written by me.
+// AI declaration: see controllers/OrderController.php (cart, checkout and payment).
 (function () {
   'use strict';
 

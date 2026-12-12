@@ -1,4 +1,4 @@
-/* AI use: styling done with Claude's help. */
+/* AI declaration: see css/style.css (styling). */
 /* Printable documents: invoice and spec sheet. A4, black on white. */
 :root { --brand: #00a3a1; --ink: #111316; --muted: #6b7177; --line: #dfe3e6; }
 * { box-sizing: border-box; }

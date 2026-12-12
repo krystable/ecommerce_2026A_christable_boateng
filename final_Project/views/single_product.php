@@ -1,5 +1,5 @@
 <?php
-// AI use: about 70% me, 30% Claude (styling and newer extras).
+// AI declaration: see views/layout/header.php (storefront pages and shared layout).
 require_once __DIR__ . '/../core/core.php';
 require_once __DIR__ . '/../controllers/ProductController.php';
 require_once __DIR__ . '/../controllers/ReviewController.php';

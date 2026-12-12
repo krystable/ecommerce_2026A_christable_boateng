@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/SeasonController.php (admin tools, orders, discounts and sales seasons).
 /** Admin section header + tabs. Expects $adminTab; optional $adminTitle, $adminActions (HTML of buttons). */
 $tabs = [
     'dashboard' => ['Dashboard',  'views/admin/dashboard.php', 'M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z'],

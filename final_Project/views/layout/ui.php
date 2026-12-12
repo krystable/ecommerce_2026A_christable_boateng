@@ -1,5 +1,5 @@
 <?php
-// AI use: about 60% me, 40% Claude.
+// AI declaration: see controllers/SeasonController.php (admin tools, orders, discounts and sales seasons).
 function stars_html(float $rating, string $extraClass = ''): string
 {
     [$full, $half, $empty] = star_parts($rating);

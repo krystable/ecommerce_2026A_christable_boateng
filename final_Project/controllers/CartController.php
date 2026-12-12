@@ -1,5 +1,5 @@
 <?php
-// AI use: none. Written by me.
+// AI declaration: see controllers/OrderController.php (cart, checkout and payment).
 require_once __DIR__ . '/../classes/CartClass.php';
 require_once __DIR__ . '/ProductController.php';
 

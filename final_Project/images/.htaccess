@@ -1,4 +1,15 @@
-# AI use: written with Claude's help. The product images here were collected by Claude.
+# AI declaration: Product images
+#
+# AI Contribution: 100%
+# Independent Contribution: 0%
+#
+# AI-assisted sections:
+# - All product photos in images/products/ were collected by AI (Claude)
+#   from the Hisense Ghana website.
+# - The rule in this file that stops scripts running in this folder.
+#
+# Independently developed:
+# - None. I only chose which products the store sells.
 # Uploaded product images live here: never run scripts from this folder.
 <FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
   <IfModule mod_authz_core.c>

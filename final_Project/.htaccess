@@ -1,4 +1,21 @@
-# AI use: written with Claude's help (security settings).
+# AI declaration: Apache security settings
+#
+# AI Contribution: 70%
+# Independent Contribution: 30%
+#
+# AI-assisted sections:
+# - Rules that block the code folders, hidden files, backups and folder
+#   listings.
+# - Security headers.
+# - Stopping scripts from running in the upload folders.
+#
+# Independently developed:
+# - Deciding which files and folders must stay private.
+# - Testing that every blocked address returns 403 Forbidden.
+#
+# This declaration also covers:
+#   classes/.htaccess, controllers/.htaccess, core/.htaccess,
+#   database/.htaccess, downloads/.htaccess, error/.htaccess
 # Hisense Ghana Store - Apache settings for a live server.
 
 # No folder listings anywhere, and no server version in error pages.

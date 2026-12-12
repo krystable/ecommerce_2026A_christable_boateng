@@ -1,5 +1,5 @@
 <?php
-// AI use: written by me; Claude helped add ratings, specs and compare.
+// AI declaration: see controllers/ProductController.php (catalogue).
 require_once __DIR__ . '/../core/db_class.php';
 
 class ProductClass extends db_class

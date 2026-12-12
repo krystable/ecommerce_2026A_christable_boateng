@@ -1,4 +1,4 @@
-// AI use: none. Written by me.
+// AI declaration: see controllers/CustomerController.php (accounts).
 (function () {
   'use strict';
 
