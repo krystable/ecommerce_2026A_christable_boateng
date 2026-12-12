@@ -1,0 +1,28 @@
+# AI use: written with Claude's help (security settings).
+# Hisense Ghana Store - Apache settings for a live server.
+
+# No folder listings anywhere, and no server version in error pages.
+Options -Indexes
+ServerSignature Off
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Never serve internal code, the SQL dump, logs, docs or page parts over the web.
+  RewriteRule ^(core|classes|controllers|database|error|docs|views/layout)(/|$) - [F,L]
+  RewriteRule ^views/trade/nav\.php$ - [F,L]
+  # Hidden files and folders (.git, .env, .gitignore, .htaccess, .claude, .DS_Store ...).
+  RewriteRule (^|/)\. - [F,L]
+  # Notes, backups, archives and office files.
+  RewriteRule \.(sql|log|md|txt|sh|ini|bak|old|orig|swp|tmp|dist|example|zip|tar|gz|rar|7z|docx?|xlsx?|pptx?|json|lock|yml|yaml)$ - [F,NC,L]
+  RewriteRule (^|/)(README|LICENSE|composer\.|package\.)  - [F,NC,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>

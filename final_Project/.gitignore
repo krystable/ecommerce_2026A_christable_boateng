@@ -1,0 +1,22 @@
+# Secrets and machine-specific settings (never push these)
+core/config.local.php
+.env
+
+# Runtime files
+error/*.log
+
+# Uploaded PDFs (admin uploads)
+downloads/*.pdf
+
+# Editor, system and tool files
+.DS_Store
+.claude/
+.vscode/
+.idea/
+~$*
+
+# Reports and office files live outside the code folder
+*.docx
+*.doc
+*.xlsx
+*.pptx
