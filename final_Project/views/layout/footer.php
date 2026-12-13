@@ -124,10 +124,10 @@ $footerCategories = $navCategories ?? get_all_categories_ctr();
   </div>
 </div>
 
-<script src="<?= e(url('js/validate.js')) ?>" defer></script>
-<script src="<?= e(url('js/cart.js')) ?>" defer></script>
-<script src="<?= e(url('js/site.js')) ?>" defer></script>
-<script src="<?= e(url('js/shop.js')) ?>" defer></script>
+<script src="<?= e(asset('js/validate.js')) ?>" defer></script>
+<script src="<?= e(asset('js/cart.js')) ?>" defer></script>
+<script src="<?= e(asset('js/site.js')) ?>" defer></script>
+<script src="<?= e(asset('js/shop.js')) ?>" defer></script>
 </body>
 </html>
 <?php clear_old_input(); ?>

@@ -1070,3 +1070,20 @@ body.has-compare-bar .bulk-footer { bottom: 64px; }
   .bulk-footer { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .todo-strip { grid-template-columns: 1fr 1fr; } }
+
+/* Delivery or pickup choice in the cart */
+.fulfil { margin: 14px 0 6px; }
+.fulfil fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+.fulfil legend { padding: 0; margin-bottom: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fulfil__opt { position: relative; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.fulfil__opt:hover { border-color: #c9cdd1; }
+.fulfil__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.fulfil__icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #f3f4f5; color: var(--ink-2); transition: background .15s, color .15s; }
+.fulfil__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fulfil__text strong { font-size: .95rem; color: var(--ink); }
+.fulfil__text small { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.fulfil__price { font-weight: 700; font-size: .9rem; color: var(--ink); white-space: nowrap; }
+.fulfil__opt:has(input:checked) { border-color: var(--brand); background: var(--brand-50); box-shadow: 0 0 0 3px rgba(0, 163, 161, .12); }
+.fulfil__opt:has(input:checked) .fulfil__icon { background: var(--brand); color: #fff; }
+.fulfil__opt:has(input:checked) .fulfil__price { color: var(--brand-700); }
+.fulfil__opt:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }

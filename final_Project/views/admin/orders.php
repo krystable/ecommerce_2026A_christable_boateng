@@ -27,7 +27,7 @@ include __DIR__ . '/../layout/header.php';
 
   <div class="panel">
     <h2>Recent orders</h2>
-    <p class="muted small">Cash-on-delivery orders start as <strong>Confirmed</strong>. Marking one <strong>Delivered</strong> records the cash payment.</p>
+    <p class="muted small">Cash-on-delivery and pay-at-pickup orders start as <strong>Confirmed</strong>. Marking one <strong>Delivered</strong> records the payment. For pickup orders, customers see <strong>Out for delivery</strong> as "Ready for pickup" and <strong>Delivered</strong> as "Collected".</p>
     <?php if (!$orders): ?>
       <p class="muted">No orders yet.</p>
     <?php else: ?>
@@ -40,9 +40,9 @@ include __DIR__ . '/../layout/header.php';
                 <td data-label="Invoice"><span class="cell-stack"><strong><?= e($o['invoice_no']) ?></strong><a class="small" href="<?= e(url('views/invoice.php', ['order' => $o['order_id']])) ?>" target="_blank" rel="noopener">Invoice ↗</a></span></td>
                 <td data-label="Date"><?= e(date('j M Y, H:i', strtotime($o['order_date']))) ?></td>
                 <td data-label="Customer"><?= e($o['customer_name']) ?><br><small class="muted"><?= e($o['customer_email']) ?></small></td>
-                <td data-label="Deliver to"><?= e($o['shipping_name']) ?> · <?= e($o['shipping_phone']) ?><br><small class="muted"><?= e($o['shipping_address']) ?>, <?= e($o['shipping_city']) ?>, <?= e($o['shipping_region']) ?></small></td>
+                <td data-label="Deliver to"><?php if (is_pickup($o)): ?><span class="tag tag--accent">Pickup</span> <?php endif; ?><?= e($o['shipping_name']) ?> · <?= e($o['shipping_phone']) ?><br><small class="muted"><?= e($o['shipping_address']) ?>, <?= e($o['shipping_city']) ?>, <?= e($o['shipping_region']) ?></small></td>
                 <td data-label="Items" class="num"><?= (int) $o['item_count'] ?></td>
-                <td data-label="Amount" class="num"><span class="cell-stack"><?= e(money($o['order_amount'])) ?><span class="muted small"><?= $o['payment_type'] === 'Cash on delivery' ? 'Cash on delivery' : 'Paid online' ?><?= $o['quote_id'] ? ' · quote' : '' ?></span></span></td>
+                <td data-label="Amount" class="num"><span class="cell-stack"><?= e(money($o['order_amount'])) ?><span class="muted small"><?= $o['payment_type'] === 'Cash on delivery' ? (is_pickup($o) ? 'Pay at pickup' : 'Cash on delivery') : 'Paid online' ?><?= $o['quote_id'] ? ' · quote' : '' ?></span></span></td>
                 <td data-label="Status">
                   <form method="post" action="<?= e(url('actions/update_order_status_action.php')) ?>" class="inline-form">
                     <?= csrf_field() ?>

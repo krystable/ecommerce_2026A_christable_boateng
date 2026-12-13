@@ -11,7 +11,7 @@ keep_old_input($_POST);
 
 if (!$errors) {
     try {
-        $data['image'] = handle_image_upload('product_image', 'products', 3_000_000);
+        $data['image'] = handle_image_upload('product_image', 'products');
     } catch (RuntimeException $e) {
         $errors[] = $e->getMessage();
     }

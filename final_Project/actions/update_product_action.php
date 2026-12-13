@@ -18,7 +18,7 @@ $data['image'] = $existing['product_image'];
 
 if (!$errors) {
     try {
-        $newImage = handle_image_upload('product_image', 'products', 3_000_000);
+        $newImage = handle_image_upload('product_image', 'products');
         if ($newImage) {
             delete_uploaded_image($existing['product_image']);
             $data['image'] = $newImage;

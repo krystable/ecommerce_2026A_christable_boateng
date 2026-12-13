@@ -20,6 +20,7 @@ foreach ($items as $i) {
     }
 }
 $totals   = $basket['totals'];
+$pickup   = fulfilment() === 'pickup';
 $customer = get_customer_ctr((int) current_customer_id());
 $saved    = $_SESSION['shipping'] ?? [];
 $val = fn(string $k, string $fallback) => $_SESSION['old'][$k] ?? ($saved[str_replace('shipping_', '', $k)] ?? $fallback);
@@ -36,13 +37,14 @@ include __DIR__ . '/layout/header.php';
   <div class="cart-layout">
     <form class="panel form" method="post" action="<?= e(url('actions/checkout_action.php')) ?>" data-validate novalidate>
       <?= csrf_field() ?>
-      <h1>Delivery details</h1>
+      <h1><?= $pickup ? 'Pickup details' : 'Delivery details' ?></h1>
+      <p class="muted small"><?= $pickup ? 'You chose to pick up your order from a showroom.' : 'You chose delivery to your door.' ?> <a href="<?= e(url('views/cart.php')) ?>">Change</a></p>
       <?php if ($quote): ?>
         <p class="notice">You are ordering trade quote <strong><?= e($quote['quote_no']) ?></strong> at the quoted prices. <a href="<?= e(url('views/cart.php')) ?>">Check out my cart instead</a></p>
       <?php endif; ?>
 
       <div class="field">
-        <label for="shipping_name">Recipient name</label>
+        <label for="shipping_name"><?= $pickup ? 'Name of the person collecting' : 'Recipient name' ?></label>
         <input id="shipping_name" name="shipping_name" required data-rule="name" value="<?= e($val('shipping_name', $customer['customer_name'])) ?>" autocomplete="name">
         <small class="field__error"></small>
       </div>
@@ -51,6 +53,19 @@ include __DIR__ . '/layout/header.php';
         <input id="shipping_phone" name="shipping_phone" type="tel" required data-rule="phone" value="<?= e($val('shipping_phone', $customer['customer_contact'])) ?>" placeholder="024 412 3456" autocomplete="tel">
         <small class="field__error"></small>
       </div>
+      <?php if ($pickup): ?>
+      <div class="field">
+        <label for="pickup_location">Showroom</label>
+        <select id="pickup_location" name="pickup_location" required data-rule="required">
+          <option value="">Choose a showroom…</option>
+          <?php $selLoc = $_SESSION['old']['pickup_location'] ?? (($saved['method'] ?? '') === 'pickup' ? $saved['address'] : ''); foreach (array_keys(PICKUP_LOCATIONS) as $loc): ?>
+            <option <?= $selLoc === $loc ? 'selected' : '' ?>><?= e($loc) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <small class="field__hint">We'll call you when your order is ready to collect. Bring the invoice number.</small>
+        <small class="field__error"></small>
+      </div>
+      <?php else: ?>
       <div class="field">
         <label for="shipping_address">Address or GhanaPost GPS</label>
         <input id="shipping_address" name="shipping_address" required data-rule="address" value="<?= e($val('shipping_address', '')) ?>" placeholder="e.g. GA-123-4567, House 12, Oak Street" autocomplete="street-address">
@@ -73,6 +88,7 @@ include __DIR__ . '/layout/header.php';
           <small class="field__error"></small>
         </div>
       </div>
+      <?php endif; ?>
       <button class="btn btn--large btn--block" type="submit">Continue to payment</button>
     </form>
 
@@ -89,7 +105,7 @@ include __DIR__ . '/layout/header.php';
       </ul>
       <dl>
         <div><dt>Subtotal</dt><dd><?= e(money($totals['subtotal'])) ?></dd></div>
-        <div><dt>Delivery</dt><dd><?= $totals['delivery'] > 0 ? e(money($totals['delivery'])) : 'FREE' ?></dd></div>
+        <div><dt><?= $pickup ? 'Pickup' : 'Delivery' ?></dt><dd><?= $totals['delivery'] > 0 ? e(money($totals['delivery'])) : 'FREE' ?></dd></div>
         <div class="summary__total"><dt>Total</dt><dd><?= e(money($totals['total'])) ?></dd></div>
       </dl>
       <?php if ($quote): ?>

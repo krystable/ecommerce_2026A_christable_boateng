@@ -11,10 +11,11 @@ class OrderClass extends db_class
     {
         $this->execute(
             'INSERT INTO orders (customer_id, invoice_no, order_date, order_status, order_amount, delivery_fee,
-                                 shipping_name, shipping_phone, shipping_address, shipping_city, shipping_region, payment_type, quote_id)
-             VALUES (?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                                 shipping_name, shipping_phone, shipping_address, shipping_city, shipping_region, fulfilment, payment_type, quote_id)
+             VALUES (?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$customerId, $invoice, $status, (string) $amount, (string) $deliveryFee,
-             $ship['name'], $ship['phone'], $ship['address'], $ship['city'], $ship['region'], $paymentType, $quoteId]
+             $ship['name'], $ship['phone'], $ship['address'], $ship['city'], $ship['region'],
+             ($ship['method'] ?? 'delivery') === 'pickup' ? 'Pickup' : 'Delivery', $paymentType, $quoteId]
         );
         $id = $this->last_id();
         $this->log_status($id, $status);

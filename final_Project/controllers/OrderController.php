@@ -44,7 +44,24 @@ function order_statuses(): array { return OrderClass::STATUSES; }
 
 function validate_shipping_input(array $in): array
 {
+    if (fulfilment() === 'pickup') {
+        $loc = (string) ($in['pickup_location'] ?? '');
+        $d = [
+            'method'  => 'pickup',
+            'name'    => trim((string) ($in['shipping_name'] ?? '')),
+            'phone'   => preg_replace('/[\s-]/', '', (string) ($in['shipping_phone'] ?? '')),
+            'address' => $loc,
+            'city'    => PICKUP_LOCATIONS[$loc]['city'] ?? '',
+            'region'  => PICKUP_LOCATIONS[$loc]['region'] ?? '',
+        ];
+        $errors = [];
+        if (!preg_match('/^(?=(?:[^\p{L}]*\p{L}){2})\p{L}[\p{L}\' .-]{1,99}$/u', $d['name'])) $errors[] = 'Enter the name of the person collecting the order.';
+        if (!preg_match('/^(\+233|0)[235][0-9]{8}$/', $d['phone']))  $errors[] = 'Enter a valid Ghana phone number so we can tell you when it is ready.';
+        if (!isset(PICKUP_LOCATIONS[$loc]))                         $errors[] = 'Choose the showroom you will collect from.';
+        return [$d, $errors];
+    }
     $d = [
+        'method'  => 'delivery',
         'name'    => trim((string) ($in['shipping_name'] ?? '')),
         'phone'   => preg_replace('/[\s-]/', '', (string) ($in['shipping_phone'] ?? '')),
         'address' => trim((string) ($in['shipping_address'] ?? '')),
@@ -79,7 +96,7 @@ function checkout_basket_ctr(): array
                 'brand_name' => $i['brand_name'], 'product_old_price' => null,
             ], $qItems);
             $subtotal = array_sum(array_column($items, 'line_total'));
-            $delivery = delivery_fee($subtotal);
+            $delivery = shipping_fee($subtotal);
             return ['items' => $items, 'quote' => $quote, 'totals' => [
                 'subtotal' => $subtotal, 'delivery' => $delivery, 'total' => $subtotal + $delivery,
                 'count' => array_sum(array_column($items, 'qty')),
@@ -94,6 +111,7 @@ function checkout_basket_ctr(): array
 
 function cod_unavailable_reason(array $totals, array $shipping): ?string
 {
+    if (($shipping['method'] ?? 'delivery') === 'pickup') return null;
     if (!in_array($shipping['region'] ?? '', COD_REGIONS, true)) return 'Cash on delivery is available in ' . implode(' and ', COD_REGIONS) . ' only.';
     if ($totals['total'] > COD_MAX) return 'Cash on delivery is available for orders up to ' . money(COD_MAX) . '.';
     return null;
@@ -165,6 +183,20 @@ function update_order_status_ctr(int $id, string $status): bool
 }
 
 function get_order_status_log_ctr(int $orderId): array { return order_model()->get_status_log($orderId); }
+
+function is_pickup(array $order): bool
+{
+    return ($order['fulfilment'] ?? 'Delivery') === 'Pickup';
+}
+
+// Pickup orders use the same statuses; customers see them in pickup wording.
+function order_status_label(string $status, array $order): string
+{
+    if (is_pickup($order)) {
+        $status = ['Out for delivery' => 'Ready for pickup', 'Delivered' => 'Collected'][$status] ?? $status;
+    }
+    return $status === 'Paid' ? 'Paid & confirmed' : $status;
+}
 
 function order_tracking(array $order): array
 {

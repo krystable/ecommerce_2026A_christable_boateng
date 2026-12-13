@@ -6,6 +6,7 @@ require_once __DIR__ . '/../controllers/CartController.php';
 unset($_SESSION['checkout_quote']);
 $items  = get_cart_ctr();
 $totals = cart_totals_ctr();
+$pickup = fulfilment() === 'pickup';
 
 $pageTitle = 'Your cart';
 include __DIR__ . '/layout/header.php';
@@ -63,12 +64,36 @@ include __DIR__ . '/layout/header.php';
 
       <aside class="summary">
         <h2>Order summary</h2>
+        <?php $doorFee = delivery_fee($totals['subtotal']); ?>
+        <form class="fulfil" method="post" action="<?= e(url('actions/set_fulfilment_action.php')) ?>">
+          <?= csrf_field() ?>
+          <fieldset>
+            <legend>How would you like to get your order?</legend>
+            <label class="fulfil__opt">
+              <input type="radio" name="fulfilment" value="delivery" <?= $pickup ? '' : 'checked' ?> data-autosubmit>
+              <span class="fulfil__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+              </span>
+              <span class="fulfil__text"><strong>Home delivery</strong><small>1–5 days, all 16 regions</small></span>
+              <span class="fulfil__price"><?= $doorFee > 0 ? e(money($doorFee)) : 'FREE' ?></span>
+            </label>
+            <label class="fulfil__opt">
+              <input type="radio" name="fulfilment" value="pickup" <?= $pickup ? 'checked' : '' ?> data-autosubmit>
+              <span class="fulfil__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18"/><path d="M9 20v-6h6v6"/></svg>
+              </span>
+              <span class="fulfil__text"><strong>Showroom pickup</strong><small>Accra or Kumasi showroom</small></span>
+              <span class="fulfil__price">FREE</span>
+            </label>
+          </fieldset>
+          <noscript><button class="btn btn--small" type="submit">Update</button></noscript>
+        </form>
         <dl>
           <div><dt>Subtotal</dt><dd data-subtotal><?= e(money($totals['subtotal'])) ?></dd></div>
-          <div><dt>Delivery</dt><dd data-delivery><?= $totals['delivery'] > 0 ? e(money($totals['delivery'])) : 'FREE' ?></dd></div>
+          <div><dt><?= $pickup ? 'Pickup' : 'Delivery' ?></dt><dd data-delivery><?= $totals['delivery'] > 0 ? e(money($totals['delivery'])) : 'FREE' ?></dd></div>
           <div class="summary__total"><dt>Total</dt><dd data-total><?= e(money($totals['total'])) ?></dd></div>
         </dl>
-        <?php if ($totals['delivery'] > 0): ?>
+        <?php if (!$pickup && $totals['delivery'] > 0): ?>
           <p class="muted small">Add <?= e(money(FREE_DELIVERY_THRESHOLD - $totals['subtotal'])) ?> more for free delivery.</p>
         <?php endif; ?>
         <a class="btn btn--large btn--block" href="<?= e(url('views/checkout.php')) ?>">Proceed to checkout</a>

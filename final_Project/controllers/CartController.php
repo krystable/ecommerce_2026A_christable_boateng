@@ -3,6 +3,26 @@
 require_once __DIR__ . '/../classes/CartClass.php';
 require_once __DIR__ . '/ProductController.php';
 
+const PICKUP_LOCATIONS = [
+    'Accra showroom'  => ['city' => 'Accra',  'region' => 'Greater Accra'],
+    'Kumasi showroom' => ['city' => 'Kumasi', 'region' => 'Ashanti'],
+];
+
+function fulfilment(): string
+{
+    return ($_SESSION['fulfilment'] ?? '') === 'pickup' ? 'pickup' : 'delivery';
+}
+
+function set_fulfilment_ctr(string $choice): void
+{
+    $_SESSION['fulfilment'] = $choice === 'pickup' ? 'pickup' : 'delivery';
+}
+
+function shipping_fee(float $subtotal): float
+{
+    return fulfilment() === 'pickup' ? 0.0 : delivery_fee($subtotal);
+}
+
 function cart_model(): CartClass
 {
     static $m = null;
@@ -78,7 +98,7 @@ function cart_totals_ctr(): array
 {
     [$cid, $gk] = cart_owner();
     $subtotal = cart_model()->subtotal($cid, $gk);
-    $delivery = delivery_fee($subtotal);
+    $delivery = shipping_fee($subtotal);
     return [
         'subtotal' => $subtotal,
         'delivery' => $delivery,

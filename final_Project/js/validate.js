@@ -28,7 +28,7 @@
     title:    'Title must be 3–200 characters.',
     price:    'Enter a price like 4599 or 4599.99',
     integer:  'Enter a whole number.',
-    image:    'Choose a JPG, PNG, WEBP or GIF under 3 MB.',
+    image:    'Choose a JPG, PNG, WEBP or GIF under 10 MB.',
     delete:   'Type DELETE in capital letters.'
   };
 
@@ -45,7 +45,7 @@
     if (el.type === 'file') {
       var f = el.files && el.files[0];
       if (!f) return el.required ? MESSAGES.required : '';
-      return (/^image\/(jpeg|png|webp|gif)$/.test(f.type) && f.size <= 3 * 1024 * 1024) ? '' : MESSAGES.image;
+      return (/^image\/(jpeg|png|webp|gif)$/.test(f.type) && f.size <= 10 * 1000 * 1000) ? '' : MESSAGES.image;
     }
     if (value === '') return el.required ? MESSAGES.required : '';
     if (rule === 'required') return '';

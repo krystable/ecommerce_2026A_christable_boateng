@@ -52,7 +52,7 @@ include __DIR__ . '/../layout/header.php';
           <details class="order">
             <summary>
               <span><strong><?= e($o['invoice_no']) ?></strong><small class="muted"><?= e(date('j M Y', strtotime($o['order_date']))) ?> · <?= (int) $o['item_count'] ?> item<?= (int) $o['item_count'] === 1 ? '' : 's' ?></small></span>
-              <span class="<?= e(status_class($o['order_status'])) ?>"><?= e($o['order_status']) ?></span>
+              <span class="<?= e(status_class($o['order_status'])) ?>"><?= e(order_status_label($o['order_status'], $o)) ?></span>
               <strong><?= e(money($o['order_amount'])) ?></strong>
             </summary>
             <table class="table">
@@ -64,7 +64,7 @@ include __DIR__ . '/../layout/header.php';
                     <td class="num"><?= e(money($i['line_total'])) ?></td>
                   </tr>
                 <?php endforeach; ?>
-                <tr><td colspan="2" class="muted">Delivery to <?= e($o['shipping_city']) ?>, <?= e($o['shipping_region']) ?></td><td class="num"><?= (float) $o['delivery_fee'] > 0 ? e(money($o['delivery_fee'])) : 'FREE' ?></td></tr>
+                <tr><td colspan="2" class="muted"><?= is_pickup($o) ? 'Pickup at ' . e($o['shipping_address']) : 'Delivery to ' . e($o['shipping_city']) . ', ' . e($o['shipping_region']) ?></td><td class="num"><?= (float) $o['delivery_fee'] > 0 ? e(money($o['delivery_fee'])) : 'FREE' ?></td></tr>
               </tbody>
             </table>
             <div class="btn-row">

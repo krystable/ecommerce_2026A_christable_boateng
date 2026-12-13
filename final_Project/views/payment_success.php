@@ -16,6 +16,7 @@ $logAt = [];
 foreach ($log as $l) $logAt[$l['status']] = $l['changed_at'];
 [$steps, $reached, $cancelled] = order_tracking($order);
 $cod   = $order['payment_type'] === 'Cash on delivery';
+$pickup = is_pickup($order);
 $isNew = strtotime($order['order_date']) > time() - 600;
 $installable = installable_items_ctr($items);
 
@@ -36,9 +37,15 @@ include __DIR__ . '/layout/header.php';
     <?php if ($isNew): ?>
       <div class="result__icon" aria-hidden="true">✓</div>
       <h1>Thank you, <?= e(explode(' ', $order['customer_name'])[0]) ?>!</h1>
-      <p><?= $cod
-          ? 'Your order is confirmed. Please have ' . e(money($order['order_amount'])) . ' ready for the rider (cash or MoMo).'
-          : 'Your payment was successful and your order is confirmed.' ?> We’ll call <?= e($order['shipping_phone']) ?> before delivery.</p>
+      <?php if ($pickup): ?>
+        <p><?= $cod
+            ? 'Your order is confirmed. Pay ' . e(money($order['order_amount'])) . ' when you collect it (cash, MoMo or card).'
+            : 'Your payment was successful and your order is confirmed.' ?> We’ll call <?= e($order['shipping_phone']) ?> when it is ready to collect at the <?= e($order['shipping_address']) ?>.</p>
+      <?php else: ?>
+        <p><?= $cod
+            ? 'Your order is confirmed. Please have ' . e(money($order['order_amount'])) . ' ready for the rider (cash or MoMo).'
+            : 'Your payment was successful and your order is confirmed.' ?> We’ll call <?= e($order['shipping_phone']) ?> before delivery.</p>
+      <?php endif; ?>
     <?php else: ?>
       <h1>Order <?= e($order['invoice_no']) ?></h1>
     <?php endif; ?>
@@ -51,7 +58,7 @@ include __DIR__ . '/layout/header.php';
         <?php foreach ($steps as $i => $step): ?>
           <li class="<?= $i < $reached ? 'is-done' : ($i === $reached ? 'is-current' : '') ?>">
             <span class="track__dot" aria-hidden="true"></span>
-            <strong><?= e($step === 'Paid' ? 'Paid & confirmed' : $step) ?></strong>
+            <strong><?= e(order_status_label($step, $order)) ?></strong>
             <small><?= isset($logAt[$step]) ? e(date('j M, g:ia', strtotime($logAt[$step]))) : ($i <= $reached ? '' : 'Pending') ?></small>
           </li>
         <?php endforeach; ?>
@@ -61,9 +68,9 @@ include __DIR__ . '/layout/header.php';
     <dl class="receipt">
       <div><dt>Invoice</dt><dd><?= e($order['invoice_no']) ?></dd></div>
       <div><dt>Date</dt><dd><?= e(date('j M Y, g:ia', strtotime($order['order_date']))) ?></dd></div>
-      <div><dt>Payment</dt><dd><?= e($order['payment_method'] ?? ($cod ? 'Cash on delivery (due on arrival)' : '—')) ?></dd></div>
+      <div><dt>Payment</dt><dd><?= e($order['payment_method'] ?? ($cod ? ($pickup ? 'Pay at pickup' : 'Cash on delivery (due on arrival)') : '—')) ?></dd></div>
       <?php if (!empty($order['transaction_ref'])): ?><div><dt>Reference</dt><dd><code><?= e($order['transaction_ref']) ?></code></dd></div><?php endif; ?>
-      <div><dt>Deliver to</dt><dd><?= e($order['shipping_address']) ?>, <?= e($order['shipping_city']) ?>, <?= e($order['shipping_region']) ?></dd></div>
+      <div><dt><?= $pickup ? 'Pick up at' : 'Deliver to' ?></dt><dd><?= e($order['shipping_address']) ?>, <?= e($order['shipping_city']) ?>, <?= e($order['shipping_region']) ?></dd></div>
     </dl>
 
     <table class="table">
@@ -74,8 +81,8 @@ include __DIR__ . '/layout/header.php';
         <?php endforeach; ?>
       </tbody>
       <tfoot>
-        <tr><td colspan="2">Delivery</td><td class="num"><?= (float) $order['delivery_fee'] > 0 ? e(money($order['delivery_fee'])) : 'FREE' ?></td></tr>
-        <tr><th colspan="2"><?= $cod && empty($order['payment_method']) ? 'Total due on delivery' : 'Total paid' ?></th><th class="num"><?= e(money($order['order_amount'])) ?></th></tr>
+        <tr><td colspan="2"><?= $pickup ? 'Pickup' : 'Delivery' ?></td><td class="num"><?= (float) $order['delivery_fee'] > 0 ? e(money($order['delivery_fee'])) : 'FREE' ?></td></tr>
+        <tr><th colspan="2"><?= $cod && empty($order['payment_method']) ? ($pickup ? 'Total due at pickup' : 'Total due on delivery') : 'Total paid' ?></th><th class="num"><?= e(money($order['order_amount'])) ?></th></tr>
       </tfoot>
     </table>
 

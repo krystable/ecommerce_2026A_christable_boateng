@@ -142,6 +142,13 @@ function base_url(): string
     return $base;
 }
 
+// Adds the file's modified time so browsers fetch CSS/JS again after a change.
+function asset(string $path): string
+{
+    $file = __DIR__ . '/../' . ltrim($path, '/');
+    return url($path, ['v' => is_file($file) ? filemtime($file) : null]);
+}
+
 function url(string $path = '', array $query = []): string
 {
     $u = base_url() . '/' . ltrim($path, '/');
@@ -366,12 +373,15 @@ function guest_key(): string
     return $_COOKIE['hs_guest'];
 }
 
-function handle_image_upload(string $field, string $subdir, int $maxBytes = 2_000_000): ?string
+function handle_image_upload(string $field, string $subdir, int $maxBytes = 10_000_000): ?string
 {
     if (empty($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
         return null;
     }
     $file = $_FILES[$field];
+    if (in_array($file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+        throw new RuntimeException('That image is larger than this server accepts (' . ini_get('upload_max_filesize') . '). Please use a smaller image.');
+    }
     if ($file['error'] !== UPLOAD_ERR_OK) {
         throw new RuntimeException('The image could not be uploaded. Please try again.');
     }
@@ -389,7 +399,37 @@ function handle_image_upload(string $field, string $subdir, int $maxBytes = 2_00
     if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) {
         throw new RuntimeException('The image could not be saved.');
     }
+    shrink_image($dir . '/' . $name, $mime);
     return 'images/' . $subdir . '/' . $name;
+}
+
+// Big photos slow the store down, so anything wider or taller than 1600px is scaled down in place.
+function shrink_image(string $path, string $mime, int $maxSide = 1600): void
+{
+    if (!function_exists('imagecreatetruecolor') || $mime === 'image/gif') return;
+    [$w, $h] = getimagesize($path) ?: [0, 0];
+    if ($w <= $maxSide && $h <= $maxSide) return;
+    $src = match ($mime) {
+        'image/jpeg' => @imagecreatefromjpeg($path),
+        'image/png'  => @imagecreatefrompng($path),
+        'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
+        default      => false,
+    };
+    if (!$src) return;
+    $scale = $maxSide / max($w, $h);
+    $nw = max(1, (int) round($w * $scale));
+    $nh = max(1, (int) round($h * $scale));
+    $dst = imagecreatetruecolor($nw, $nh);
+    imagealphablending($dst, false);
+    imagesavealpha($dst, true);
+    imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
+    match ($mime) {
+        'image/jpeg' => imagejpeg($dst, $path, 85),
+        'image/png'  => imagepng($dst, $path, 6),
+        'image/webp' => imagewebp($dst, $path, 85),
+    };
+    imagedestroy($src);
+    imagedestroy($dst);
 }
 
 function delete_uploaded_image(?string $path): void

@@ -15,6 +15,7 @@ $items = get_order_items_ctr($orderId);
 $trade = get_trade_account_ctr((int) $order['customer_id']);
 $trade = $trade && $trade['status'] === 'Approved' ? $trade : null;
 $paid  = !empty($order['payment_method']);
+$pickup = is_pickup($order);
 $subtotal = (float) $order['order_amount'] - (float) $order['delivery_fee'];
 
 $docTitle = 'Invoice ' . $order['invoice_no'];
@@ -31,8 +32,8 @@ include __DIR__ . '/layout/print_head.php';
       <dl>
         <div><dt>Invoice no.</dt><dd><?= e($order['invoice_no']) ?></dd></div>
         <div><dt>Date</dt><dd><?= e(date('j M Y', strtotime($order['order_date']))) ?></dd></div>
-        <div><dt>Status</dt><dd><?= e($order['order_status']) ?></dd></div>
-        <div><dt>Payment</dt><dd><?= $paid ? 'Paid · ' . e($order['payment_method']) : 'Due on delivery (cash or MoMo)' ?></dd></div>
+        <div><dt>Status</dt><dd><?= e(order_status_label($order['order_status'], $order)) ?></dd></div>
+        <div><dt>Payment</dt><dd><?= $paid ? 'Paid · ' . e($order['payment_method']) : ($pickup ? 'Due at pickup' : 'Due on delivery (cash or MoMo)') ?></dd></div>
       </dl>
     </div>
   </header>
@@ -48,7 +49,7 @@ include __DIR__ . '/layout/print_head.php';
       <?php endif; ?>
     </div>
     <div>
-      <h2>Deliver to</h2>
+      <h2><?= $pickup ? 'Pick up at' : 'Deliver to' ?></h2>
       <p><strong><?= e($order['shipping_name']) ?></strong><br><?= e($order['shipping_address']) ?><br><?= e($order['shipping_city']) ?>, <?= e($order['shipping_region']) ?><br><?= e($order['shipping_phone']) ?></p>
     </div>
   </section>
@@ -69,7 +70,7 @@ include __DIR__ . '/layout/print_head.php';
     </tbody>
     <tfoot>
       <tr><td colspan="5">Subtotal</td><td class="num"><?= e(money($subtotal)) ?></td></tr>
-      <tr><td colspan="5">Delivery</td><td class="num"><?= (float) $order['delivery_fee'] > 0 ? e(money($order['delivery_fee'])) : 'FREE' ?></td></tr>
+      <tr><td colspan="5"><?= $pickup ? 'Pickup' : 'Delivery' ?></td><td class="num"><?= (float) $order['delivery_fee'] > 0 ? e(money($order['delivery_fee'])) : 'FREE' ?></td></tr>
       <tr class="doc__total"><th colspan="5"><?= $paid ? 'Total paid' : 'Total due' ?></th><th class="num"><?= e(money($order['order_amount'])) ?></th></tr>
     </tfoot>
   </table>

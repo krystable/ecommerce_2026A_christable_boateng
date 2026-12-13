@@ -107,6 +107,7 @@ include __DIR__ . '/../layout/header.php';
         <div class="field">
           <label for="product_image">Product image <?= $editing ? '<span class="muted">(leave empty to keep current)</span>' : '' ?></label>
           <input id="product_image" name="product_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rule="image">
+          <small class="field__hint">JPG, PNG, WEBP or GIF, up to 10 MB. Large images are resized automatically.</small>
           <small class="field__error"></small>
         </div>
         <?php if ($editing): ?>

@@ -9,7 +9,8 @@ $basket   = checkout_basket_ctr();
 $items    = $basket['items'];
 $shipping = $_SESSION['shipping'] ?? null;
 if (!$items)    { flash('info', 'Your cart is empty.'); redirect('views/cart.php'); }
-if (!$shipping) { redirect('views/checkout.php'); }
+if (!$shipping || ($shipping['method'] ?? 'delivery') !== fulfilment()) { redirect('views/checkout.php'); }
+$pickup = fulfilment() === 'pickup';
 
 $totals   = $basket['totals'];
 $live     = paystack_enabled();
@@ -89,9 +90,15 @@ include __DIR__ . '/layout/header.php';
       <?php endif; ?>
 
       <div class="cod-box">
-        <h2>Or pay cash on delivery</h2>
+        <h2><?= $pickup ? 'Or pay at pickup' : 'Or pay cash on delivery' ?></h2>
         <?php if ($codBlock): ?>
           <p class="muted"><?= e($codBlock) ?></p>
+        <?php elseif ($pickup): ?>
+          <p>Pay <strong><?= e(money($totals['total'])) ?></strong> in cash, by MoMo or card when you collect your order at the <?= e($shipping['address']) ?>.</p>
+          <form method="post" action="<?= e(url('actions/place_cod_order_action.php')) ?>" data-confirm="Place this order and pay <?= e(money($totals['total'])) ?> at pickup?">
+            <?= csrf_field() ?>
+            <button class="btn btn--large btn--outline btn--block" type="submit">Place order, pay at pickup</button>
+          </form>
         <?php else: ?>
           <p>Pay the rider <strong><?= e(money($totals['total'])) ?></strong> in cash or by MoMo when your order arrives. We call to confirm before dispatch.</p>
           <form method="post" action="<?= e(url('actions/place_cod_order_action.php')) ?>" data-confirm="Place this order and pay <?= e(money($totals['total'])) ?> on delivery?">
@@ -103,17 +110,23 @@ include __DIR__ . '/layout/header.php';
     </section>
 
     <aside class="summary">
-      <h2>Deliver to</h2>
+      <h2><?= $pickup ? 'Pick up at' : 'Deliver to' ?></h2>
       <address class="ship-to">
-        <strong><?= e($shipping['name']) ?></strong><br>
-        <?= e($shipping['address']) ?><br>
-        <?= e($shipping['city']) ?>, <?= e($shipping['region']) ?><br>
-        <?= e($shipping['phone']) ?>
+        <?php if ($pickup): ?>
+          <strong><?= e($shipping['address']) ?></strong><br>
+          <?= e($shipping['city']) ?>, <?= e($shipping['region']) ?><br>
+          Collected by <?= e($shipping['name']) ?> · <?= e($shipping['phone']) ?>
+        <?php else: ?>
+          <strong><?= e($shipping['name']) ?></strong><br>
+          <?= e($shipping['address']) ?><br>
+          <?= e($shipping['city']) ?>, <?= e($shipping['region']) ?><br>
+          <?= e($shipping['phone']) ?>
+        <?php endif; ?>
       </address>
       <a class="back-link" href="<?= e(url('views/checkout.php')) ?>">Change</a>
       <dl>
         <div><dt>Items (<?= (int) $totals['count'] ?>)</dt><dd><?= e(money($totals['subtotal'])) ?></dd></div>
-        <div><dt>Delivery</dt><dd><?= $totals['delivery'] > 0 ? e(money($totals['delivery'])) : 'FREE' ?></dd></div>
+        <div><dt><?= $pickup ? 'Pickup' : 'Delivery' ?></dt><dd><?= $totals['delivery'] > 0 ? e(money($totals['delivery'])) : 'FREE' ?></dd></div>
         <div class="summary__total"><dt>Total</dt><dd><?= e(money($totals['total'])) ?></dd></div>
       </dl>
     </aside>

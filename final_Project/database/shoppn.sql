@@ -114,6 +114,7 @@ CREATE TABLE `orders` (
   `shipping_address` VARCHAR(255) NOT NULL DEFAULT '',
   `shipping_city`    VARCHAR(60)  NOT NULL DEFAULT '',
   `shipping_region`  VARCHAR(60)  NOT NULL DEFAULT '',
+  `fulfilment`       VARCHAR(10)  NOT NULL DEFAULT 'Delivery' COMMENT 'Delivery or Pickup',
   `payment_type`     VARCHAR(20)  NOT NULL DEFAULT 'Online' COMMENT 'Online or Cash on delivery',
   `quote_id`         INT DEFAULT NULL COMMENT 'Set when the order came from an accepted trade quote',
   PRIMARY KEY (`order_id`),
